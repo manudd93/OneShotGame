@@ -246,6 +246,16 @@ MonoBehaviour:
   difesa: 0
   isDie: 0
   maxBar: 100
+  dropItems:
+  - Chance: 99
+    ItemDrop: {fileID: 11400000, guid: 348d7977947a0414cb227e73b7d25d6c, type: 2}
+    EquipDrop: {fileID: 0}
+  - Chance: 85
+    ItemDrop: {fileID: 11400000, guid: c955b874c86f733469fe0ab5aee02715, type: 2}
+    EquipDrop: {fileID: 0}
+  inventoryManager: {fileID: 0}
+  equipConfirmPopupUI: {fileID: 0}
+  equipmentManager: {fileID: 0}
   EnemyHealtBar: {fileID: 552136016678471146}
 --- !u!50 &7204330014769538563
 Rigidbody2D:

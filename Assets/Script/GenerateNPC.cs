@@ -18,13 +18,17 @@ public class GenerateNPC : MonoBehaviour
     public List<string> NormalMessage = new List<string>();
     public List<string> ItemMessage = new List<string>();
     public List<string> CorruptMessage = new List<string>();
+    public List<ItemMaking> CurrentObjectObatin = new List<ItemMaking>();
+    ItemMaking ObjectSelected;
     [SerializeField] TextMessage textMessage;
     [SerializeField] GameManager gameManager;
+    [SerializeField] InventoryManager inventoryManager;
 
 
 
     public void ExecuteNpc()
     {
+        if(takeItem) inventoryManager.AddItem(ObjectSelected);
         textMessage.WriteText(Message);
         gameManager.DoneNPC();
         
@@ -45,6 +49,8 @@ public class GenerateNPC : MonoBehaviour
         if (random < 10)
         {
             takeItem = true;
+            int RandomItem = UnityEngine.Random.Range(0, CurrentObjectObatin.Count);
+            ObjectSelected = CurrentObjectObatin[RandomItem];
         }
         else
         {

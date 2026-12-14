@@ -6,7 +6,7 @@ using TMPro;
 
 public class GameManager : MonoBehaviour
 {
-    public int AttoNumber;
+    public Tempo tempoCorrente;
     public GameState currentState = GameState.Idle;
     public List<NpcManager> NumeroNpc = new List<NpcManager>();
     public List<EnemyManager> NumeroNemici = new List<EnemyManager>();
@@ -19,7 +19,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] int RandomEventQuest;
     [SerializeField] int RandomEventNpc;
 
-    [SerializeField] int RandomEventGold;
+    [SerializeField] int RandomTresure;
     [SerializeField] int RandomEventEnemy;
     [SerializeField] int RandomEventNull;
     int SelectedNpc;
@@ -47,6 +47,7 @@ public class GameManager : MonoBehaviour
     [SerializeField] GenerateNPC generateNPC;
     public Transform SearchSpawn;
     GameObject currentNPC;
+    GenerateTresure generateTresure;
 
 
     // Start is called before the first frame update
@@ -56,6 +57,7 @@ public class GameManager : MonoBehaviour
         player = GameObject.FindObjectOfType<Player>();
         consumableManager = GetComponent<ConsumableManager>();
         combatManager = Object.FindAnyObjectByType<CombatManager>();
+        generateTresure = GetComponent<GenerateTresure>();
         inventoryManager = GetComponent<InventoryManager>();
         equipmentManager = GetComponent<EquipmentManager>();
         popupUI = GameObject.FindObjectOfType<EquipConfirmPopupUI>();
@@ -168,10 +170,10 @@ public class GameManager : MonoBehaviour
                 return;
             }
              
-             if (value <= RandomEventGold)
+             if (value <= RandomTresure)
             {
-                Debug.Log("Trovi gold");
-                TimerWait.EseguiDopo(intervallo, EarnGoldExplore);
+                Debug.Log("Trovi forziere");
+                TresureFound();
                 return;
             }
              if (value <= RandomEventEnemy)
@@ -243,7 +245,7 @@ public class GameManager : MonoBehaviour
     {
 
         currentState = GameState.CombatMode;
-
+        roomManager.ChangeRoom("Combat");
         combatManager.BattleStart();
         ChangePanel(2);
         
@@ -283,6 +285,16 @@ public class GameManager : MonoBehaviour
     public void DoneNPC()
     {
         TimerWait.EseguiDopo(GameSpeed, ReturnGameStateBase);
+    }
+    public void DoneTresure()
+    {
+        TimerWait.EseguiDopo(GameSpeed, ReturnGameStateBase);
+    }
+    void TresureFound()
+    {
+        textMessage.ClearText();
+        textMessage.WriteText("Hai trovato un forziere vuoi aprirlo?");
+        generateTresure.Generate();
     }
     public void NpcExecute()
     {
@@ -406,4 +418,10 @@ public enum GameState
     Idle
 
 
+}
+
+public enum Tempo
+{
+    Giorno,
+    Notte
 }

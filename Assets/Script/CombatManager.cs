@@ -23,7 +23,7 @@ public class CombatManager : MonoBehaviour
     [SerializeField] private float stopDistance = 1.5f;
     [Header("Posizione Player")]
     [SerializeField] private float attackDuration = 1f;
-
+    [SerializeField] Transform playerSpawn;
     private Vector3 startPosition;
     private Quaternion startRotation;
     public bool playerBasicAttackAction=false;
@@ -35,8 +35,8 @@ public class CombatManager : MonoBehaviour
        gameManager= GameObject.FindObjectOfType<GameManager>();
         player = GameObject.FindAnyObjectByType<Player>();
         levelManager = GameObject.FindAnyObjectByType<LevelManager>();
-        startPosition = player.transform.position;
-        startRotation = player.transform.rotation;
+        startPosition = playerSpawn.transform.position;
+        startRotation = playerSpawn.transform.rotation;
 
 
         //  gameManager.Battle();
@@ -176,7 +176,7 @@ public class CombatManager : MonoBehaviour
         if (playerBasicAttackAction)
         {
             anim.SetBool("run", true);
-            Vector2 dir = (EnemyField.transform.position - player.transform.position);
+            Vector2 dir = (EnemyField.transform.position - playerSpawn.transform.position);
             player.transform.position = Vector2.MoveTowards(player.transform.position, EnemyField.transform.position, moveSpeed * Time.deltaTime);
             if(Vector2.Distance(player.transform.position, EnemyField.transform.position) < stopDistance)
             {
@@ -192,13 +192,13 @@ public class CombatManager : MonoBehaviour
 
             
 
-            player.transform.position = Vector2.MoveTowards(player.transform.position, startPosition, (moveSpeed+7) * Time.deltaTime);
+            player.transform.position = Vector2.MoveTowards(player.transform.position, startPosition, (moveSpeed+7) * Time.fixedDeltaTime);
             if (Vector2.Distance(player.transform.position, startPosition) < 0.01f)
             {
                 playerReturnBase = false;
                 Debug.Log("distanza raggiunta");
                 anim.SetBool("run", false);
-                player.transform.position = startPosition;
+                player.transform.localPosition = startPosition;
 
             }
         }
@@ -269,9 +269,13 @@ IEnumerator PlayerNormalAttack()
     }
     public void Win()
     {
+        enemyStats.CanDropItem();
         enemyStats.EnemyDie();
         gameManager.WriteMessage("Ottieni " + gameManager.NumeroNemici[EnemySelected].ExpEarn + "esperienza..");
+
         levelManager.AddExperience(gameManager.NumeroNemici[EnemySelected].ExpEarn);
+        gameManager.AddGold(gameManager.NumeroNemici[EnemySelected].GoldEarn);
+        gameManager.WriteMessage("Guadagni " + gameManager.NumeroNemici[EnemySelected].GoldEarn +" Gold");
         
         TimerWait.EseguiDopo(2f, exitBattle);
     }
@@ -296,6 +300,11 @@ IEnumerator PlayerNormalAttack()
             gameManager.WriteMessage("Hai perso...");
         }
         
+    }
+
+    public void ForceBattle()
+    {
+
     }
 
 

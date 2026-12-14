@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.UI;
+using System;
 
 public class EnemyStats : MonoBehaviour
 {
@@ -15,9 +16,12 @@ public class EnemyStats : MonoBehaviour
     public int difesa;
    public bool isDie;
    [SerializeField] float maxBar = 100f;
-
+    public List<DropItem> dropItems = new List<DropItem>();
     SpriteChangeColor spriteChangeColor;
     GameManager gameManager;
+  [SerializeField]  InventoryManager inventoryManager;
+    [SerializeField] EquipConfirmPopupUI equipConfirmPopupUI;
+    [SerializeField] EquipmentManager equipmentManager;
     public Image EnemyHealtBar;
     Animator animator;
     Player player;
@@ -64,6 +68,30 @@ public class EnemyStats : MonoBehaviour
             isDie = false;
 
     }
+    public void CanDropItem()
+    {
+        for(int i = 0; i < dropItems.Count; i++) {
+
+            int random = UnityEngine.Random.Range(0, 100);
+
+            if (random <= dropItems[i].Chance)
+            {
+                if (dropItems[i].ItemDrop.itemType == ItemType.Consumabile)
+                {
+                    inventoryManager.AddItem(dropItems[i].ItemDrop);
+                    gameManager.WriteMessage("Ottieni " + dropItems[i].ItemDrop.itemName);
+                }
+                if (dropItems[i].ItemDrop.itemType == ItemType.Arma)
+                {
+                   equipConfirmPopupUI.Show(dropItems[i].EquipDrop, equipmentManager, inventoryManager);
+                   
+                }
+                break;
+            }
+
+
+               }
+    }
 
     public void LoadStats(int maxHealt,int minDamage,int maxDamage,int Gold,bool isItem,int speed)
     {
@@ -79,4 +107,11 @@ public class EnemyStats : MonoBehaviour
 
     }
     }
+[System.Serializable]
+public class DropItem
+{
+    public int Chance;
+    public ItemMaking ItemDrop;
+    public EquipmentData EquipDrop;
+}
    

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2509396f99c94f46b6ae3d0cc4342de, type: 3}
+  m_Name: Caramella
+  m_EditorClassIdentifier: Assembly-CSharp::ItemMaking
+  itemName: Caramella rossa
+  description: "Recuperi 15hp ed \xE8 buona"
+  isStackable: 1
+  maxStackSize: 9
+  consumeOnUse: 1
+  onlyOnMap: 1
+  icon: {fileID: -4963401743914160220, guid: 6969fd50f3722584f94518a830ed3119, type: 3}
+  "rarit\xE0": 0
+  itemType: 0
+  ID: 2
+  RecoverHealt: 15
+  DamageOnUse: 0
+  tipoConsumabile: 0
+  tipoSkill: 0
+  value: 0
+  SkillID: 0
+  damage: 0
+  defense: 0
+  maxHealt: 0
+  OneShot: 0
+  "Abilit\xE0": 0
+  critico: 0
+  Forza: 0
+  "Vitalit\xE0": 0
+  Mente: 0
+  "Velocit\xE0": 0
+  "Rapidit\xE0": 0
